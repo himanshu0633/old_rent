@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+
+    <div class="listing-page-wrapper">
+        <% if (listing.image && listing.image.url) { %>
+            <div class="listing-hero">
+                <img class="listing-image" src="<%= listing.image.url %>" alt="Listing Image">
+            </div>
+            <% } %>
+
+                <div class="listing-details-card">
+                    <h1 class="listing-title">
+                        <%= listing.title %>
+                    </h1>
+                    <p class="listing-price">₹<%= listing.price.toLocaleString("en-IN") %>
+                    </p>
+                    <p class="listing-location">📍 <%= listing.location %>, <%= listing.city %>
+                    </p>
+                    <p class="listing-country">🌍 <%= listing.country %>
+                    </p>
+
+                    <h2>Description</h2>
+                    <p class="listing-description">
+                        <%= listing.description %>
+                    </p>
+
+                    <h2>Comments</h2>
+
+                    <!-- ✅ Comment Form (Only for logged-in users) -->
+                    <% if (currentUser) { %>
+                        <form action="/home/listings/<%= listing._id %>/comments" method="POST" class="comment-form">
+                            <div class="comment-header-simple">
+                                <strong>
+                                    <%= currentUser.name %>
+                                </strong>
+                            </div>
+                            <textarea name="text" class="comment-input" placeholder="Write your comment..."
+                                required></textarea>
+                            <div class="comment-form-actions">
+                                <button type="submit" class="submit-comment-btn">Post Comment</button>
+                            </div>
+                        </form>
+                        <% } else { %>
+                            <p><a href="/login">Login</a> to post a comment.</p>
+                            <% } %>
+
+                                <!-- ✅ Display 5 most recent comments -->
+                                <div class="comments-list">
+                                    <% if (listing.comments && listing.comments.length> 0) { %>
+                                        <% const recentComments=[...listing.comments].reverse().slice(0, 5);
+                                            recentComments.forEach(function(comment) { %>
+                                            <div class="comment-card">
+                                                <p class="comment-text">💬 <%= comment.text %>
+                                                </p>
+
+                                                <% if (comment.user && comment.user.name) { %>
+                                                    <p class="comment-meta">
+                                                        — <strong>
+                                                            <%= comment.user.name %>
+                                                        </strong>
+                                                        <% if (currentUser && currentUser.username==="himanshu@1234" ) {
+                                                            %>
+                                                            (<%= comment.user.phone || 'no phone' %>)
+                                                                <% } %>
+                                                    </p>
+                                                    <% } else { %>
+                                                        <p class="comment-meta">— <em>Unknown user</em></p>
+                                                        <% } %>
+
+                                                            <!-- ✅ Admin Delete Button -->
+                                                            <% if (currentUser && currentUser.username==="himanshu@1234"
+                                                                ) { %>
+                                                                <form action="/comments/<%= comment._id %>/delete"
+                                                                    method="POST" style="margin-top: 5px;">
+                                                                    <button type="submit" class="delete-button"
+                                                                        onclick="return confirm('Delete this comment?')">🗑️
+                                                                        Delete</button>
+                                                                </form>
+                                                                <% } %>
+                                            </div>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <p>No comments yet.</p>
+                                                    <% } %>
+                                </div>
+
+
+                                <a class="back-link" href="/home">← Back to Listings</a>
+                </div>
+    </div>
+
+    <%- include('../partials/footer') %>

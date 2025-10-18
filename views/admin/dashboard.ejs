@@ -1,0 +1,166 @@
+<%- include('../partials/header') %>
+
+<div class="admin-container">
+    <h1 class="dashboard-heading">👑 Admin Dashboard</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏠</div>
+            <div class="stat-info">
+                <h3>Total Listings</h3>
+                <p><%= totalListings %></p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>Total Users</h3>
+                <p><%= totalUsers %></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Cities/Locations -->
+    <div class="top-data-container">
+        <div class="top-data-box">
+            <h2>📍 Top Cities</h2>
+            <ul class="top-list">
+                <% topCities.forEach(city => { %>
+                    <li>
+                        <span class="location-name"><%= city._id || "Unknown" %></span>
+                        <span class="location-count"><%= city.count %> listings</span>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+
+        <div class="top-data-box">
+            <h2>📍 Top Locations</h2>
+            <ul class="top-list">
+                <% topLocations.forEach(loc => { %>
+                    <li>
+                        <span class="location-name"><%= loc._id || "Unknown" %></span>
+                        <span class="location-count"><%= loc.count %> listings</span>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <form method="GET" action="/admin/dashboard" class="user-search-form">
+            <div class="search-group">
+                <input 
+                    type="text" 
+                    name="query" 
+                    class="search-input"
+                    placeholder="Search by name, phone, or WhatsApp"
+                    value="<%= searchQuery %>"
+                />
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <% if (searchQuery) { %>
+                    <a href="/admin/dashboard" class="clear-btn">
+                        <i class="fas fa-times"></i> Clear
+                    </a>
+                <% } %>
+            </div>
+            <div class="filter-group">
+                <select name="statusFilter" class="status-filter">
+                    <option value="">All Users</option>
+                    <option value="booked" <%= statusFilter === 'booked' ? 'selected' : '' %>>Booked Users</option>
+                    <option value="contacted" <%= statusFilter === 'contacted' ? 'selected' : '' %>>Contacted Users</option>
+                </select>
+            </div>
+        </form>
+
+        <% if (users && users.length > 0) { %> <!-- Changed 'searchResults' to 'users' here -->
+            <div class="results-header">
+                <h3 class="sub-heading">🔎 Search Results (<%= users.length %>)</h3>
+                <button class="export-btn" data-table="searchResults">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="user-table search-results">
+                    <thead>
+                        <tr>
+                            <th data-sort="name">Name <i class="sort-icon fas fa-sort"></i></th>
+                            <th data-sort="phone">Phone <i class="sort-icon fas fa-sort"></i></th>
+                            <th data-sort="whatsapp">WhatsApp <i class="sort-icon fas fa-sort"></i></th>
+                            <th data-sort="booking">Booking Status <i class="sort-icon fas fa-sort"></i></th>
+                            <th data-sort="contact">Contact Status <i class="sort-icon fas fa-sort"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(user => {  %>
+    <tr>
+        <td><%= user.name %></td>
+        <td><a href="tel:<%= user.phone %>"><%= user.phone %></a></td>
+        <td><a href="https://wa.me/<%= user.whatsapp %>" target="_blank"><%= user.whatsapp || '—' %></a></td>
+        <td class="<%= user.bookingStatus ? 'status-booked' : 'status-none' %>">
+            <%= user.bookingStatus ? "✅ Booked" : "❌ No Booking" %>
+        </td>
+        <td class="<%= user.contactStatus ? 'status-contacted' : 'status-none' %>">
+            <%= user.contactStatus ? "📬 Submitted" : "—" %>
+        </td>
+    </tr>
+<% }) %>
+
+                    </tbody>
+                </table>
+            </div>
+        <% } else if (searchQuery) { %>
+            <p class="no-results">❗ No users found for "<%= searchQuery %>"</p>
+        <% } %>
+    </div>
+
+    <!-- All Users Section -->
+    <div class="all-users-section">
+        <div class="section-header">
+            <h2 class="section-title">📋 All Users (<%= totalUsersCount %>)</h2>
+            <div class="pagination-controls">
+                <button class="pagination-btn" id="prevPage" <%= currentPage === 1 ? 'disabled' : '' %>>Previous</button>
+                <span class="page-info">Page <%= currentPage %> of <%= totalPages %></span>
+                <button class="pagination-btn" id="nextPage" <%= currentPage === totalPages ? 'disabled' : '' %>>Next</button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="user-table all-users">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Name</th>
+                        <th data-sort="phone">Phone</th>
+                        <th data-sort="whatsapp">WhatsApp</th>
+                        <th data-sort="booking">Booking Status</th>
+                        <th data-sort="contact">Contact Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(user => { %> <!-- Changed 'searchResults' to 'users' here -->
+                        <tr>
+                            <td><%= user.name %></td>
+                            <td><%= user.phone %></td>
+                            <td><%= user.whatsapp %></td>
+                             <td class="<%= user.bookingStatus ? 'status-booked' : 'status-none' %>">
+            <%= user.bookingStatus ? "✅ Booked" : "❌ No Booking" %>
+        </td>
+        <td class="<%= user.contactStatus ? 'status-contacted' : 'status-none' %>">
+            <%= user.contactStatus ? "📬 Submitted" : "—" %>
+        </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script src="/dashboard.js"></script>

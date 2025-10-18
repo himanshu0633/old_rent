@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Listings Site</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/show.css">
+  <link rel="stylesheet" href="/partial.css">
+  <link rel="stylesheet" href="/listing.css">
+  <link rel="stylesheet" href="/new.css">
+  <link rel="stylesheet" href="/edit.css">
+  <link rel="stylesheet" href="/wishlist.css">
+  <link rel="stylesheet" href="/contact.css" />
+  <link rel="stylesheet" href="/dashboard.css" />
+  <link rel="stylesheet" href="/about.css">
+  <link rel="stylesheet" href="/comments.css">
+  <link rel="stylesheet" href="/booking.css">
+  <title>My Listings Site</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header__container">
+      <div class="site-header__left">
+        <h1 class="site-header__title"><i class="fas fa-city"></i> <span>StayCity</span></h1>
+      </div>
+
+      <nav class="site-header__nav" id="navbar">
+        <ul class="site-header__nav-list">
+          <li><a href="/home" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="/about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+          <li><a href="/contact" class="nav-link"><i class="fas fa-phone-alt"></i> Contact</a></li>
+          <li><a href="/my-wishlist" class="nav-link"><i class="fas fa-heart"></i> Wishlist</a></li>
+          
+          <% if (currentUser && currentUser.username==="himanshu@1234" ) { %>
+            <li><a href="/admin/comments" class="nav-link"><i class="fas fa-comments"></i> Comments</a></li>
+          <% } %>
+
+          <% if (currentUser && currentUser.username==="himanshu@1234" ) { %>
+            <li><a href="/home/new" class="nav-link"><i class="fas fa-plus-circle"></i> Post</a></li>
+            <li><a href="/admin/dashboard" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <% } %>
+          
+          <% if (currentUser && currentUser.username==="himanshu@1234" ) { %>
+            <li><a href="/admin/bookings" class="nav-link"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+          <% } %>
+
+          <% if (currentUser) { %>
+            <li><a href="/login" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+          <% } else { %>
+            <li><a href="/login" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+          <% } %>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuToggle = document.getElementById("menuToggle");
+      const navbar = document.getElementById("navbar");
+
+      menuToggle.addEventListener("click", () => {
+        navbar.classList.toggle("active");
+        menuToggle.innerHTML = navbar.classList.contains("active") 
+          ? '<i class="fas fa-times"></i>' 
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close menu when clicking on a link (for mobile)
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 768) {
+            navbar.classList.remove("active");
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+          }
+        });
+      });
+    });
+  </script>

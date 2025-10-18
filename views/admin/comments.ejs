@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<div class="admin-comments-container">
+    <h2>🗨️ All User Comments</h2>
+
+    <% if (comments.length === 0) { %>
+        <p>No comments found.</p>
+    <% } else { %>
+        <table class="admin-comments-table">
+            <thead>
+                <tr>
+                    <th>Listing Title</th>
+                    <th>User Name</th>
+                    <th>Phone</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% comments.forEach(comment => { %>
+                    <tr>
+                        <td><%= comment.listing?.title || 'N/A' %></td>
+                        <td><%= comment.user?.name || 'Unknown' %></td>
+                        <td><%= comment.user?.phone || 'N/A' %></td>
+                        <td><%= comment.text %></td>
+                        <td><%= new Date(comment.createdAt).toLocaleString() %></td>
+                        <td>
+                            <form action="/comments/<%= comment._id %>/delete" method="POST" onsubmit="return confirm('Delete this comment?')">
+                                <button class="delete-btn">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>

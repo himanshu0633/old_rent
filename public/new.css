@@ -1,0 +1,82 @@
+/* 🔶 Listing Form Styles */
+
+.listing-form-container {
+    max-width: 654px;
+    margin: 50px 22%;
+    padding: 30px;
+    border-radius: 12px;
+    background: linear-gradient(to right, #43cea2, #185a9d);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.listing-form-heading {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.listing-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.listing-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-input, .listing-textarea {
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.listing-input:focus, .listing-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
+}
+
+.listing-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.listing-submit-btn {
+    padding: 12px;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #185a9d;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.listing-submit-btn:hover {
+    background-color: #e1e1e1;
+    transform: translateY(-2px);
+}
+
+/* Flash Messages */
+.listing-flash {
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.listing-flash-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.listing-flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}

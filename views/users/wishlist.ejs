@@ -1,0 +1,172 @@
+<%- include('../partials/header') %>
+
+<div class="wishlist-container">
+    <div class="wishlist-header">
+        <h1 class="wishlist-title">Your Wishlist</h1>
+        <div class="wishlist-stats">
+            <span class="wishlist-count"><%= wishlist.length %> <%= wishlist.length === 1 ? 'item' : 'items' %></span>
+            <% if (wishlist.length > 0) { %>
+                <button class="clear-wishlist-btn" id="clearWishlist">Clear All</button>
+            <% } %>
+        </div>
+    </div>
+
+    <% if (wishlist.length === 0) { %>
+        <div class="empty-wishlist">
+            <img src="/images/wishlist-empty.svg" alt="Empty wishlist" class="empty-wishlist__image">
+            <h3 class="empty-wishlist__title">Your wishlist is empty</h3>
+            <p class="empty-wishlist__message">Save listings you love to see them here</p>
+            <a href="/home" class="btn btn-primary">Browse Listings</a>
+        </div>
+    <% } else { %>
+        <div class="wishlist-grid">
+            <% wishlist.forEach(listing => { %>
+                <div class="wishlist-card" id="listing-<%= listing._id %>">
+                    <div class="wishlist-card__image-container">
+                        <a href="/home/<%= listing._id %>">
+                            <% if (listing.image && listing.image.url) { %>
+                                <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="wishlist-card__image" loading="lazy">
+                            <% } else { %>
+                                <img src="/images/default.jpg" alt="Default listing image" class="wishlist-card__image" loading="lazy">
+                            <% } %>
+                        </a>
+                        <button class="wishlist-btn remove-wishlist" data-listing-id="<%= listing._id %>" aria-label="Remove from wishlist">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </button>
+                        <% if (listing.type) { %>
+                            <span class="listing-badge"><%= listing.type %></span>
+                        <% } %>
+                    </div>
+
+                    <div class="wishlist-card__content">
+                        <a href="/home/<%= listing._id %>" class="wishlist-card__link">
+                            <h3 class="wishlist-card__title"><%= listing.title %></h3>
+                            <p class="wishlist-card__price">₹<%= listing.price.toLocaleString("en-IN") %></p>
+                            <div class="wishlist-card__location">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <span><%= listing.location %>, <%= listing.city %></span>
+                            </div>
+                        </a>
+
+                        <div class="wishlist-card__actions">
+                            <% if (currentUser && currentUser.username === "himanshu@1234") { %>
+                                <div class="admin-actions">
+                                    <a href="/home/<%= listing._id %>/edit" class="btn btn-sm btn-edit">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                        </svg>
+                                        Edit
+                                    </a>
+                                    <form action="/home/<%= listing._id %>/delete" method="POST" class="delete-form">
+                                        <button type="submit" class="btn btn-sm btn-delete">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                            </svg>
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Remove single listing from wishlist
+        document.querySelectorAll('.remove-wishlist').forEach(button => {
+            button.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const listingId = button.getAttribute('data-listing-id');
+                const listingCard = document.getElementById(`listing-${listingId}`);
+                
+                try {
+                    const response = await fetch(`/wishlist/${listingId}/toggle`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        // Add animation before removal
+                        listingCard.classList.add('fade-out');
+                        setTimeout(() => {
+                            listingCard.remove();
+                            updateWishlistCount();
+                            checkEmptyWishlist();
+                        }, 300);
+                    } else {
+                        console.error('Failed to remove from wishlist');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                }
+            });
+        });
+
+        // Clear entire wishlist
+        const clearWishlistBtn = document.getElementById('clearWishlist');
+        if (clearWishlistBtn) {
+            clearWishlistBtn.addEventListener('click', async () => {
+                if (confirm('Are you sure you want to clear your entire wishlist?')) {
+                    try {
+                        const response = await fetch('/wishlist/clear', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        });
+
+                        if (response.ok) {
+                            document.querySelector('.wishlist-grid').innerHTML = `
+                                <div class="empty-wishlist">
+                                    <img src="/images/wishlist-empty.svg" alt="Empty wishlist" class="empty-wishlist__image">
+                                    <h3 class="empty-wishlist__title">Your wishlist is empty</h3>
+                                    <p class="empty-wishlist__message">Save listings you love to see them here</p>
+                                    <a href="/home" class="btn btn-primary">Browse Listings</a>
+                                </div>
+                            `;
+                            updateWishlistCount();
+                        } else {
+                            console.error('Failed to clear wishlist');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                    }
+                }
+            });
+        }
+
+        function updateWishlistCount() {
+            const count = document.querySelectorAll('.wishlist-card').length;
+            const countElement = document.querySelector('.wishlist-count');
+            if (countElement) {
+                countElement.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+            }
+        }
+
+        function checkEmptyWishlist() {
+            if (document.querySelectorAll('.wishlist-card').length === 0) {
+                document.querySelector('.wishlist-grid').innerHTML = `
+                    <div class="empty-wishlist">
+                        <img src="/images/wishlist-empty.svg" alt="Empty wishlist" class="empty-wishlist__image">
+                        <h3 class="empty-wishlist__title">Your wishlist is empty</h3>
+                        <p class="empty-wishlist__message">Save listings you love to see them here</p>
+                        <a href="/home" class="btn btn-primary">Browse Listings</a>
+                    </div>
+                `;
+            }
+        }
+    });
+</script>
+
+<%- include('../partials/footer') %>

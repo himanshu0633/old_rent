@@ -1,0 +1,93 @@
+body {
+    background: linear-gradient(to right, #43cea2, #185a9d) !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.edit-form-container {
+    max-width: 600px;
+    margin: 60px auto;
+    background: linear-gradient(to right, #43cea2, #185a9d) !important;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: white;
+    background: white;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.listing-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-form label {
+    margin-top: 15px;
+    font-weight: 500;
+    color: #333;
+}
+
+.listing-form input,
+.listing-form textarea {
+    margin-top: 6px;
+    padding: 12px 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.listing-form input:focus,
+.listing-form textarea:focus {
+    border-color: #43cea2;
+    box-shadow: 0 0 0 3px rgba(67, 206, 162, 0.2);
+}
+
+.listing-form textarea {
+    min-height: 120px;
+}
+
+.listing-form button {
+    margin-top: 25px;
+    background: linear-gradient(to right, #43cea2, #185a9d);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.listing-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(to right, #3ab791, #114b7e);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .edit-form-container {
+        margin: 30px 20px;
+        padding: 25px;
+    }
+    
+    .form-title {
+        font-size: 24px;
+    }
+}

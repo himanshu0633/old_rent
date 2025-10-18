@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<% if (currentUser && currentUser.username === "himanshu@1234") { %>
+    <div class="edit-form-container">
+        <h2 class="form-title">Edit Listing</h2>
+        <form action="/home/<%= listing._id %>/edit" method="POST" class="listing-form">
+            <!-- All input fields -->
+            <label>Title:</label>
+            <input type="text" name="title" value="<%= listing.title %>" required>
+
+            <label>Description:</label>
+            <textarea name="description" required><%= listing.description %></textarea>
+
+            <label>Price (₹):</label>
+            <input type="number" name="price" value="<%= listing.price %>" required>
+
+            <label>City:</label>
+            <input type="text" name="city" value="<%= listing.city %>" required>
+
+            <label>Location:</label>
+            <input type="text" name="location" value="<%= listing.location %>" required>
+
+            <label>State:</label>
+            <input type="text" name="state" value="<%= listing.state %>">
+
+            <label>Country:</label>
+            <input type="text" name="country" value="<%= listing.country %>" required>
+
+            <label>Image URL:</label>
+            <input type="url" name="imageUrl" value="<%= listing.image.url %>" required>
+
+            <button type="submit">Update Listing</button>
+        </form>
+    </div>
+<% } else { %>
+    <h3 style="text-align:center; margin-top: 50px; color: white;">You are not authorized to edit this listing.</h3>
+<% } %>
+
+<%- include('../partials/footer') %>

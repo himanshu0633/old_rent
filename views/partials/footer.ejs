@@ -1,0 +1,62 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Brand Section -->
+    <div class="footer-brand">
+      <h3><i class="fas fa-city"></i> StayCity</h3>
+      <p>Find your perfect rental property</p>
+      
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/home"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="/flats"><i class="fas fa-chevron-right"></i> Flats</a></li>
+        <li><a href="/about"><i class="fas fa-chevron-right"></i> About</a></li>
+        <li><a href="/contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        
+        <% if (currentUser) { %>
+          <li><a href="/wishlist"><i class="fas fa-chevron-right"></i> Wishlist</a></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <!-- Property Types -->
+    <div class="footer-links">
+      <h4>Properties</h4>
+      <div class="property-grid">
+        <a href="#">1 BHK</a>
+        <a href="#">2 BHK</a>
+        <a href="#">3 BHK</a>
+        <a href="#">Luxury</a>
+        <a href="#">Room Set</a>
+        <a href="#">PG</a>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fas fa-envelope"></i> info@staycity.com</p>
+      <p><i class="fas fa-phone"></i> +1 234-567-8900</p>
+      <p><i class="fas fa-map-marker"></i> 123 Main St</p>
+      
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 StayCity. All rights reserved.</p>
+    <div class="legal-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

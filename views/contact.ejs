@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<h2 style="text-align:center;">📍 Our Office Location</h2>
+
+<div class="contact-container">
+    <!-- Google Map -->
+    <div class="contact-map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3382.4616336980002!2d76.84684707446571!3d32.02969397398488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39049524f66e9bf7%3A0xee11d0ac788037be!2sBarot%20valley!5e0!3m2!1sen!2sin!4v1750738231398!5m2!1sen!2sin"
+            loading="lazy">
+        </iframe>
+        <h1 class="contact-map">Barot valley</h1>
+        <h3 class="contact-map"> Barot, Distt Mandi, Himachal Pradesh 175013</h3>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <h3>📞 Contact Details</h3>
+        <p><i class="fas fa-phone"></i> <a href="tel:7056123498">7056123498</a></p>
+        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/917056123498" target="_blank">Message on WhatsApp</a></p>
+
+        <h3>🔗 Follow Us</h3>
+        <div class="social-links">
+            <a href="#"><i class="fas fa-globe"></i> Website</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </div>
+</div>
+
+<hr style="margin: 40px 0;">
+
+<h2 style="text-align:center;">📨 Send Us a Message</h2>
+
+<p style="text-align: center; color: rgb(37, 37, 37);padding: 10px;">Note: Your Name, Email & Contact No. will be automatically used from your profile.  <br>
+we connect you with in 24 Hours.
+</p>
+
+<form action="/contact" method="POST" class="contact-form" style="max-width: 600px; margin: auto;">
+    <label>WhatsApp Number:</label>
+    <input type="text" name="whatsappNumber" required>
+
+    <label>Message:</label>
+    <textarea name="message" required></textarea>
+
+    <button type="submit">Send Message</button>
+</form>
+<% if (success && success.length > 0) { %>
+    <div class="flash-message success">
+        <%= success %>
+    </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+    <div class="flash-message error">
+        <%= error %>
+    </div>
+<% } %>
+
+
+
+<%- include('partials/footer') %>

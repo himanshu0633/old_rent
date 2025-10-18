@@ -1,0 +1,100 @@
+const express = require("express");
+const router = express.Router();
+const multer = require("multer");
+const path = require("path");
+const Booking = require("../models/booking");
+const Listing = require("../models/listing");
+const User = require("../models/user"); // Required for population
+
+// ✅ Middleware to check if user is logged in
+const isLoggedIn = (req, res, next) => {
+    if (!req.session.user) {
+        req.flash("error", "Login required");
+        return res.redirect("/login");
+    }
+    next();
+};
+
+// ✅ Middleware to check if user is admin
+const isAdmin = (req, res, next) => {
+    if (req.session.user && req.session.user.username === "himanshu@1234") {
+        return next();
+    }
+    req.flash("error", "Admin access only!");
+    return res.redirect("/");
+};
+
+// ✅ Multer setup for Aadhaar image upload
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, "uploads/");
+    },
+    filename: (req, file, cb) => {
+        cb(null, Date.now() + path.extname(file.originalname));
+    }
+});
+const upload = multer({ storage });
+
+// ✅ POST: Create a booking (User Side)
+router.post("/:listingId/book", isLoggedIn, upload.single("aadhaar"), async (req, res) => {
+    try {
+        const { listingId } = req.params;
+        const { phone } = req.body;
+
+        if (!phone) {
+            req.flash("error", "Phone number is required.");
+            return res.redirect(`/home/${listingId}`);
+        }
+
+        const newBooking = new Booking({
+            user: req.session.user._id,
+            listing: listingId,
+            phone: phone,
+            aadhaarImage: {
+                filename: req.file.filename,
+                url: `/uploads/${req.file.filename}`
+            }
+        });
+
+        await newBooking.save();
+        req.flash("success", "Booking successful!");
+        res.redirect(`/home/${listingId}`);
+    } catch (err) {
+        console.error("Booking Error:", err);
+        req.flash("error", "Booking failed due to an internal error.");
+        res.redirect(`/home/${listingId}`);
+    }
+});
+
+// ✅ GET: Admin View All Bookings
+router.get("/admin/bookings", isAdmin, async (req, res) => {
+    try {
+        const bookings = await Booking.find({})
+            .populate("user")
+            .populate("listing");
+
+        res.render("admin/bookings", { bookings });
+    } catch (err) {
+        console.error("Error loading admin bookings:", err);
+        req.flash("error", "Unable to load bookings.");
+        res.redirect("/");
+    }
+});
+
+
+// DELETE: Admin can delete a booking
+router.delete("/admin/bookings/:bookingId", isAdmin, async (req, res) => {
+    try {
+        const { bookingId } = req.params;
+        await Booking.findByIdAndDelete(bookingId);
+        req.flash("success", "Booking deleted successfully.");
+        res.redirect("/admin/bookings");
+    } catch (err) {
+        console.error("Delete Booking Error:", err);
+        req.flash("error", "Failed to delete booking.");
+        res.redirect("/admin/bookings");
+    }
+});
+
+
+module.exports = router;

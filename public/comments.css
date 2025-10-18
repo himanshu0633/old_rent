@@ -1,0 +1,82 @@
+.admin-comments-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.admin-comments-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.admin-comments-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+}
+
+.admin-comments-table thead {
+    background-color: #34495e;
+    color: #fff;
+}
+
+.admin-comments-table th,
+.admin-comments-table td {
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.admin-comments-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.admin-comments-table tbody tr:hover {
+    background-color: #eaf2f8;
+    transition: background-color 0.3s ease;
+}
+
+.admin-comments-table td {
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .admin-comments-table,
+    .admin-comments-table thead,
+    .admin-comments-table tbody,
+    .admin-comments-table th,
+    .admin-comments-table td,
+    .admin-comments-table tr {
+        display: block;
+    }
+
+    .admin-comments-table thead {
+        display: none;
+    }
+
+    .admin-comments-table td {
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .admin-comments-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-right: 10px;
+        font-weight: bold;
+        text-align: left;
+    }
+}

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<h2 class="admin-bookings-title">📋 ALL BOOKINGS</h2>
+
+<% if (bookings.length===0) { %>
+    <p class="admin-no-bookings">❌ No bookings found.</p>
+<% } else { %>
+    <div class="admin-bookings-wrapper">
+        <% bookings.forEach(b => { %>
+            <div class="admin-booking-card">
+                <h3 class="booking-title">
+                    <%= b.listing.title %> — <%= b.listing.city %>
+                </h3>
+                <p><strong>👤 User:</strong>
+                    <%= b.user.name %> (<%= b.user.email %>)
+                </p>
+                <p><strong>📍 Location:</strong>
+                    <%= b.listing.location %>
+                </p>
+                <p><strong>📞 Contact:</strong>
+                    <%= b.phone %>
+                </p>
+                <p><strong>🗓️ Booking Date:</strong>
+                    <%= b.createdAt.toLocaleString() %>
+                </p>
+
+                <div class="aadhaar-section">
+                    <strong>📎 Aadhaar Image:</strong><br>
+                    <img src="<%= b.aadhaarImage.url %>" alt="Aadhaar" class="aadhaar-preview">
+                    <br>
+                    <a href="<%= b.aadhaarImage.url %>" download class="download-aadhaar">⬇️ Download Aadhaar</a>
+                </div>
+
+                <!-- Fixed form action to use 'b._id' instead of 'booking._id' -->
+                <form 
+  action="/admin/bookings/<%= b._id %>?_method=DELETE" 
+  method="POST" 
+  onsubmit="console.log('🔴 Submitting DELETE for ID: <%= b._id %>'); return confirm('Are you sure you want to delete this booking?');">
+  
+  <button type="submit" class="delete-booking-btn">🗑️ Delete Booking</button>
+</form>
+
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>
